@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brave-elbakyan-77536827cb-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-1e77fe-coll-bb5ee2808f39496087a8576d24448bcf/ # e.g. /infallible-naveen-... brave-elbakyan-77536827cb/
+  scaleTargetRef:
+    name: brave-elbakyan-77536827cb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brave-elbakyan-77536827cb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
